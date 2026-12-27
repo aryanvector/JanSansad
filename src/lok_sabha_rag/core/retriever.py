@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 import json
+import os
 from dataclasses import dataclass, asdict, field, replace
 from types import SimpleNamespace
 from itertools import islice
@@ -185,7 +186,7 @@ class Retriever:
         port: int = QDRANT_PORT,
         collection: str = QDRANT_COLLECTION,
     ):
-        self.client = QdrantClient(host=host, port=port, timeout=60)
+        self.client = QdrantClient(url=os.getenv("QDRANT_URL"), api_key=os.getenv("QDRANT_API_KEY"), timeout=60) if os.getenv("QDRANT_URL") else QdrantClient(host=host, port=port, timeout=60)
         # Qdrant's local embedding accumulator is mutable per client. Concurrent
         # FastAPI requests must not change it while another query drains it.
         self._query_lock = RLock()
