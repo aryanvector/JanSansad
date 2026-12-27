@@ -25,3 +25,6 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/lok_sabha_rag"]
+
+[tool.vercel]
+entrypoint = "src.lok_sabha_rag.api.main:app"
