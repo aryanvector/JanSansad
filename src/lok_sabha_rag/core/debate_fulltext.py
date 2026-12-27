@@ -5,13 +5,13 @@ import sqlite3
 import threading
 from contextlib import closing
 from datetime import datetime,timezone
-from lok_sabha_rag.config import DATA_DIR
+from lok_sabha_rag.config import CACHE_DIR
 from lok_sabha_rag.core.kaggle_store import split_text,STOP
 
 _lock=threading.Lock()
 
 
-def root():return DATA_DIR/'debate_fulltext'
+def root():return CACHE_DIR/'debate_fulltext'
 
 
 def connect():

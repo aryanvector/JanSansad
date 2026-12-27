@@ -1,0 +1,16 @@
+[project]
+name = "lok-sabha-rag"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.129.0",
+    "httpx>=0.28",
+    "onnxruntime==1.24.1",
+    "tokenizers==0.22.2",
+    "pypdf>=5,<7",
+    "python-dotenv>=1.0",
+    "sse-starlette>=3.2.0",
+    "uvicorn>=0.41.0"
+]
+[tool.vercel]
+entrypoint = "src.lok_sabha_rag.api.main:app"

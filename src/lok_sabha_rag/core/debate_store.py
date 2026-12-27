@@ -10,19 +10,41 @@ from datetime import datetime,timezone
 from urllib.parse import urlparse,parse_qs
 from urllib.request import Request
 from lok_sabha_rag.core.https_client import urlopen
-from lok_sabha_rag.config import DATA_DIR
+from lok_sabha_rag.config import DATA_DIR, CACHE_DIR
 from lok_sabha_rag.core.kaggle_store import STOP,split_text
 from lok_sabha_rag.core import debate_fulltext,ls_debate_documents
 
 _downloads=threading.BoundedSemaphore(4)
 
-def path():return DATA_DIR/'rs_debates'/'debates.db'
+def catalogue_path(name):
+    source = DATA_DIR / name / 'debates.db'
+    archive = source.with_suffix('.db.gz')
+    if source.is_file() or not archive.is_file():
+        return source
+    import gzip, shutil, tempfile
+    from pathlib import Path
+    target = CACHE_DIR / name / 'debates.db'
+    if not target.exists():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as tmp:
+            try:
+                with gzip.open(archive,'rb') as stream:
+                    shutil.copyfileobj(stream,tmp)
+            except Exception:
+                tmp.close()
+                Path(tmp.name).unlink(missing_ok=True)
+                raise
+        Path(tmp.name).replace(target)
+    return target
 
 
-def ls_path():return DATA_DIR/'ls_debates'/'debates.db'
+def path():return catalogue_path('rs_debates')
+
+
+def ls_path():return catalogue_path('ls_debates')
 
 def manifest(house='rajya_sabha'):
-    try:return json.loads((ls_path() if house=='lok_sabha' else path()).with_name('manifest.json').read_text(encoding='utf-8'))
+    try:return json.loads((DATA_DIR / ('ls_debates' if house=='lok_sabha' else 'rs_debates') / 'manifest.json').read_text(encoding='utf-8'))
     except (OSError,ValueError):return {}
 
 def safe_url(url):
@@ -95,7 +117,7 @@ def bound_rs_text(row,data):
 
 def transcript(row):
     is_ls=row.get('house')=='lok_sabha'
-    folder=(ls_path() if is_ls else path()).parent/'transcripts';cache=folder/(row['question_id']+'.json')
+    folder=CACHE_DIR/('ls_debates' if is_ls else 'rs_debates')/'transcripts';cache=folder/(row['question_id']+'.json')
     def register(data):
         if not is_ls and data.get('status')=='extracted':data=bound_rs_text(row,data)
         if data.get('status')=='extracted':

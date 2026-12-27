@@ -190,7 +190,7 @@ function selectMp(name, trigger) {
     const cursorPos = before.length + name.length;
     elements.queryInput.setSelectionRange(cursorPos, cursorPos);
 
-    // Set as active filter â€” mutual exclusion with ministry
+    // Set as active filter — mutual exclusion with ministry
     mpFilter = name;
     ministryFilter = null;
     renderActiveFilters();
@@ -209,7 +209,7 @@ function selectMinistry(name, trigger) {
     const cursorPos = before.length + name.length;
     elements.queryInput.setSelectionRange(cursorPos, cursorPos);
 
-    // Set as active filter â€” mutual exclusion with MP
+    // Set as active filter — mutual exclusion with MP
     ministryFilter = name;
     mpFilter = null;
     renderActiveFilters();
@@ -378,7 +378,7 @@ function formatCitations(text, evidenceGroups) {
         if (group.ques_no) meta.push(`Q${group.ques_no}`);
         if (group.type) meta.push(group.type);
         if (group.ministry) meta.push(group.ministry);
-        if (meta.length) tipParts.push(meta.join(' Â· '));
+        if (meta.length) tipParts.push(meta.join(' · '));
         const tipText = tipParts.join('\n');
         const pdfUrl = group.pdf_url || group.document_url || group.source_url || '';
         return `<sup class="citation" data-index="${num}" data-tip="${escapeHtml(tipText)}" data-pdf="${escapeHtml(pdfUrl)}">${match}</sup>`;
@@ -427,7 +427,7 @@ function renderAnswer(answer, evidenceGroups, coverage = null, sourceScope = nul
         const needsReview = answerChecks.status === 'review_needed';
         checksNote.open = needsReview;
         const summary = document.createElement('summary');
-        summary.textContent = needsReview ? 'Answer needs review â€” some figures or claims could not be supported' : 'Limited automated checks completed â€” verify important claims against the sources';
+        summary.textContent = needsReview ? 'Answer needs review — some figures or claims could not be supported' : 'Limited automated checks completed — verify important claims against the sources';
         checksNote.appendChild(summary);
         const description = document.createElement('p');
         description.textContent = answerChecks.limitations;
@@ -454,7 +454,7 @@ function renderAnswer(answer, evidenceGroups, coverage = null, sourceScope = nul
         const dates = (sourceScope.requested_dates || []).map(d => new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}));
         const labels = [...dates, ...(sourceScope.anchors || []), ...(sourceScope.schemes || [])];
         const missing = [...(sourceScope.missing_dates || []), ...(sourceScope.missing_anchors || [])];
-        requestNote.textContent = `Source constraints: ${labels.join(' Â· ')}. ${missing.length ? `Missing matches: ${missing.join(', ')}. ` : ''}Check the cited passages for each figure and its reporting period.`;
+        requestNote.textContent = `Source constraints: ${labels.join(' · ')}. ${missing.length ? `Missing matches: ${missing.join(', ')}. ` : ''}Check the cited passages for each figure and its reporting period.`;
     }
     let scopeNote = document.getElementById('comparison-source-note');
     if (!scopeNote) {
@@ -465,9 +465,9 @@ function renderAnswer(answer, evidenceGroups, coverage = null, sourceScope = nul
     }
     scopeNote.hidden = !coverage;
     if (coverage) {
-        const counts = Object.entries(coverage.records_in_context || {}).map(([year, count]) => `${year}: ${count} records`).join(' Â· ');
+        const counts = Object.entries(coverage.records_in_context || {}).map(([year, count]) => `${year}: ${count} records`).join(' · ');
         const missing = coverage.missing_years?.length ? ` Missing evidence for: ${coverage.missing_years.join(', ')}.` : '';
-        scopeNote.textContent = `Sources by parliamentary record year â€” ${counts}.${missing} Figures may refer to different reporting periods; check the dates in the answer.`;
+        scopeNote.textContent = `Sources by parliamentary record year — ${counts}.${missing} Figures may refer to different reporting periods; check the dates in the answer.`;
     }
     const html = safeMarkdown(answer);
     elements.answerContent.innerHTML = formatCitations(html, evidenceGroups);
@@ -568,7 +568,7 @@ function showSynthesizingIndicator() {
         render();
     }, 2000);
 
-    // Animate dots 1 â†’ 2 â†’ 3 â†’ 1 every 500ms
+    // Animate dots 1 → 2 → 3 → 1 every 500ms
     const dotTimer = setInterval(() => {
         dots = dots >= 3 ? 1 : dots + 1;
         render();
@@ -636,7 +636,7 @@ function renderStatsProgressive(stats, kind) {
     `;
     elements.statsContent.appendChild(headerEl);
 
-    // Phase 2: Bar chart â€” top ministries (for MP) or top MPs (for ministry)
+    // Phase 2: Bar chart — top ministries (for MP) or top MPs (for ministry)
     const barItems = isMp ? stats.top_ministries : stats.top_mps;
     const barLabel = isMp ? 'Top Ministries' : 'Top MPs';
     const barNameKey = isMp ? 'ministry' : 'mp_name';
@@ -773,7 +773,7 @@ function buildMetaText(group) {
 function buildSecondaryChips(group) {
     const chips = [];
 
-    chips.push({ label: group.retrieval_method === 'date_anchor_passages' ? 'Scoped source' : group.retrieval_method === 'rank_fusion' ? 'Ranked result' : `${(group.best_score * 100).toFixed(0)}% match`, type: 'secondary' });
+    chips.push({ label: group.retrieval_method === 'title_only' ? 'Question title only' : group.retrieval_method === 'keyword' ? 'Keyword match' : group.retrieval_method === 'date_anchor_passages' ? 'Scoped source' : group.retrieval_method === 'rank_fusion' ? 'Ranked result' : `${(group.best_score * 100).toFixed(0)}% match`, type: 'secondary' });
 
     if (group.chunks.length > 1) {
         chips.push({ label: `${group.chunks.length} parts`, type: 'secondary' });
@@ -949,7 +949,7 @@ function renderEvidenceCardsGrouped(evidenceGroups) {
                     delete textEl.dataset.loading;
                 }
             } else {
-                // Toggle: collapsing, or already loaded â€” just flip visibility
+                // Toggle: collapsing, or already loaded — just flip visibility
                 textEl.classList.toggle('visible');
                 toggleBtn.classList.toggle('expanded');
                 toggleBtn.querySelector('span:first-child').textContent =
@@ -1062,7 +1062,7 @@ async function openModal(group) {
         elements.modalFooter.innerHTML = '';
     }
 
-    // Open modal immediately â€” don't wait for content
+    // Open modal immediately — don't wait for content
     elements.modal.classList.add('open');
     document.body.style.overflow = 'hidden';
 
@@ -1169,12 +1169,21 @@ async function handleSubmit(e) {
 
     try {
         const endpoint = useAI ? '/synthesize' : '/search';
-        const response = await fetch(`${API_BASE}${endpoint}`, {
+        let response = await fetch(`${API_BASE}${endpoint}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
         });
 
+        let fallbackReason = '';
+        if (useAI && [429, 500, 502, 503, 504].includes(response.status)) {
+            fallbackReason = 'AI answer unavailable. Showing matching parliamentary records.';
+            response = await fetch(API_BASE + '/search', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload),
+            });
+        }
         if (!response.ok) {
             const err = await response.json().catch(() => ({}));
             if (response.status === 404 && err.detail?.startsWith('No results found')) {
@@ -1192,7 +1201,12 @@ async function handleSubmit(e) {
 
         elements.results.classList.add('visible');
 
-        if (useAI) {
+        if (fallbackReason) {
+            hideSynthesizingIndicator();
+            elements.answerSection.classList.remove('visible');
+            elements.evidenceTitle.textContent = fallbackReason;
+            renderEvidenceCards(data.results, false);
+        } else if (useAI) {
             hideSynthesizingIndicator();
             renderAnswer(data.answer, data.evidence_groups, data.period_coverage, data.source_scope, data.answer_checks);
             // If stats weren't fetched in parallel (edge case), use inline data
@@ -1309,7 +1323,7 @@ async function refreshHouse() {
     mpList = []; ministryList = [];
     const note = document.getElementById('coverage-note');
     document.getElementById('coverage-list')?.replaceChildren();
-    note.textContent = house === 'lok_sabha' ? 'Lok Sabha corpus selected. Activity statistics cover Lok Sabha only.' : 'Loading Rajya Sabha pilot coverageâ€¦';
+    note.textContent = house === 'lok_sabha' ? 'Lok Sabha corpus selected. Activity statistics cover Lok Sabha only.' : 'Loading Rajya Sabha pilot coverage…';
     try {
         const [options, coverage] = await Promise.all([
             fetch(`${API_BASE}/corpus-options?house=${house}&content_type=${contentType}`).then(r=>r.json()),
@@ -1333,7 +1347,7 @@ refreshHouse();
 fetch(`${API_BASE}/ai-status`).then(r=>r.json()).then(config=>{
     const provider=config.provider === 'gemini' ? 'Gemini' : 'OpenAI';
     document.getElementById('ai-provider-status').textContent=config.configured
-        ? `AI provider: ${provider} Â· ${config.model}. Server credentials configured; availability depends on provider quota.`
+        ? `AI provider: ${provider} · ${config.model}. Server credentials configured; availability depends on provider quota.`
         : `AI provider: ${provider}. Server credentials are missing; document search remains available.`;
 }).catch(()=>{document.getElementById('ai-provider-status').textContent='AI configuration status is unavailable.';});
 
@@ -1349,7 +1363,7 @@ async function updateDebateProgress(){
             const count=coverage.debate_fulltext?.houses?.[h]?.indexed || 0;
             const total=(h === 'lok_sabha' ? coverage.lok_sabha_debates : coverage.debates)?.records || 0;
             return `${h === 'lok_sabha' ? 'Lok Sabha' : 'Rajya Sabha'} speech text indexed: ${count.toLocaleString()} / ${total.toLocaleString()} catalogue records`;
-        }).join(' Â· ')+`. Index job: ${coverage.debate_fulltext?.job?.status || 'not running'}. Full-text coverage is incremental; metadata search remains available.`;
+        }).join(' · ')+`. Index job: ${coverage.debate_fulltext?.job?.status || 'not running'}. Full-text coverage is incremental; metadata search remains available.`;
     }catch{target.textContent='Full-text indexing progress is currently unavailable.';}
 }
 document.getElementById('content-select').addEventListener('change',updateDebateProgress);

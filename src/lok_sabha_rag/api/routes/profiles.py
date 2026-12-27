@@ -16,14 +16,14 @@ from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
-from lok_sabha_rag.config import DATA_DIR
+from lok_sabha_rag.config import DATA_DIR, CACHE_DIR
 from lok_sabha_rag.api.routes.question_text import QuestionTextRequest, _retriever
 
 router = APIRouter()
 _lock = threading.Lock()
 _index = None
 _index_time = 0
-_cache_dir = DATA_DIR / 'profiles'
+_cache_dir = CACHE_DIR / 'profiles'
 
 
 def clean(value):
@@ -46,8 +46,8 @@ def cached_json(key, url):
     path = _cache_dir / (key + '.json')
     old = None
     try:
-        old = json.loads(path.read_text())
-        if time.time() - old['time'] < 86400:
+        old = json.loads((path if path.exists() else DATA_DIR / 'profiles' / path.name).read_text(encoding='utf-8'))
+        if (DATA_DIR != CACHE_DIR and not path.exists()) or time.time() - old['time'] < 86400:
             return old
     except (OSError, ValueError, KeyError):
         pass

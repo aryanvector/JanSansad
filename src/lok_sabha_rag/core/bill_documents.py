@@ -18,7 +18,7 @@ from urllib.parse import quote, unquote, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request
 from lok_sabha_rag.core.https_client import build_opener
 
-from lok_sabha_rag.config import DATA_DIR
+from lok_sabha_rag.config import CACHE_DIR
 
 VERSIONS = {'introduced':'As introduced', 'ls_passed':'As passed by Lok Sabha',
             'rs_passed':'As passed by Rajya Sabha', 'both_passed':'As passed by both Houses',
@@ -69,7 +69,11 @@ def versions(row):
 def folder(row,version):
     doc=source(row,version)
     digest=hashlib.sha256(f'{EXTRACTOR_VERSION}|{row["id"]}|{version}|{doc["url"]}'.encode()).hexdigest()
-    return DATA_DIR/'bills'/'documents'/digest
+    from lok_sabha_rag.config import DATA_DIR
+    bundled = DATA_DIR / "bills" / "documents" / digest
+    if DATA_DIR != CACHE_DIR and (bundled / "pages.json").exists() and (bundled / "original.pdf").exists():
+        return bundled
+    return CACHE_DIR/'bills'/'documents'/digest
 
 
 def cached(row,version):
@@ -85,7 +89,12 @@ def extract_pdf(raw):
     # Parsing untrusted PDFs in a separate process bounds CPU/memory and wall time.
     try:
         proc=subprocess.run([sys.executable,'-m','lok_sabha_rag.core.bill_documents','--extract'],
-                            input=raw,capture_output=True,timeout=45)
+                            input=raw,capture_output=True,timeout=45,
+                           env={k:v for k,v in os.environ.items() if k in (
+                               'PATH','SYSTEMROOT','TEMP','TMP','TMPDIR','LANG','LD_LIBRARY_PATH','PYTHONHOME'
+                           )} | {'PYTHONPATH': os.pathsep.join(dict.fromkeys(
+                               [str(Path(__file__).resolve().parents[2])] + [x for x in sys.path if x and os.path.isabs(x)]
+                           ))})
         if proc.returncode:raise DocumentError('PDF text extraction failed or exceeded its safety limits. Open the original PDF instead.')
         try:return json.loads(proc.stdout)
         except (ValueError,UnicodeError):raise DocumentError('PDF extraction returned unreadable output. Open the original PDF instead.') from None

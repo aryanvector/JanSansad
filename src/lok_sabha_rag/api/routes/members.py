@@ -9,9 +9,11 @@ import json
 from typing import Dict, List, Tuple
 
 from fastapi import APIRouter
-from huggingface_hub import hf_hub_download
+def hf_hub_download(**kwargs):
+    from huggingface_hub import hf_hub_download as download
+    return download(**kwargs)
 
-from lok_sabha_rag.config import HF_DATASET_REPO
+from lok_sabha_rag.config import DATA_DIR, HF_DATASET_REPO
 
 router = APIRouter()
 
@@ -28,7 +30,8 @@ def _load_raw(lok: int) -> List[dict]:
         return _raw_cache[lok]
 
     try:
-        path = hf_hub_download(
+        snapshot = DATA_DIR / 'supplementary' / str(lok) / 'members.json'
+        path = snapshot if snapshot.is_file() else hf_hub_download(
             repo_id=HF_DATASET_REPO,
             filename=f"supplementary/{lok}/members.json",
             repo_type="dataset",

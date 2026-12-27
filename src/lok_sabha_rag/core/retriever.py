@@ -11,7 +11,10 @@ from itertools import islice
 from threading import RLock
 from typing import Optional, List, Dict, Any
 
-from qdrant_client import QdrantClient, models
+if os.getenv("VERCEL") and os.getenv("QDRANT_URL"):
+    from .cloud_search import Client as QdrantClient, Models as models
+else:
+    from qdrant_client import QdrantClient, models
 from lok_sabha_rag.core.pdf_links import verified_pdf,verified_document
 from lok_sabha_rag.core import kaggle_store
 from lok_sabha_rag.core import debate_store
@@ -203,6 +206,8 @@ class Retriever:
         return self.rs_collection if question_id and question_id.startswith('RS_') else self.collection
 
     def _query_points(self, **kwargs):
+        if os.getenv("VERCEL") and os.getenv("QDRANT_URL"):
+            return self.client.query_points(**kwargs)
         with self._query_lock:
             return self.client.query_points(**kwargs)
 

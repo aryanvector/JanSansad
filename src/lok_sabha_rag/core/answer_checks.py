@@ -22,6 +22,8 @@ def number(value):
 
 
 def values(text):
+    # Treat a dotted calendar date as three fields, never as a decimal.
+    text = re.sub(r"(?<![\d.])(0?[1-9]|[12]\d|3[01])\.(0?[1-9]|1[0-2])\.((?:19|20)\d{2})(?!\d)", r"\1/\2/\3", text)
     return {number(m.group()) for m in NUMBERS.finditer(text)}
 
 

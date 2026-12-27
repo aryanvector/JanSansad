@@ -41,6 +41,9 @@ def get_mp_stats(
 
     Returns None if the MP has no questions in the database.
     """
+    if not Path(db_path).exists() and db_path == METADATA_DB_PATH:
+        from lok_sabha_rag.config import unpack_snapshot
+        unpack_snapshot("metadata.db")
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
 
@@ -123,6 +126,9 @@ def get_ministry_stats(
 
     Returns None if the ministry has no questions in the database.
     """
+    if not Path(db_path).exists() and db_path == METADATA_DB_PATH:
+        from lok_sabha_rag.config import unpack_snapshot
+        unpack_snapshot("metadata.db")
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
 

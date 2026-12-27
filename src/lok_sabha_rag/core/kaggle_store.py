@@ -3,7 +3,8 @@ import hashlib
 import json
 import re
 import sqlite3
-from contextlib import closing
+from contextlib import contextmanager, closing
+from threading import Lock
 from pathlib import Path
 from lok_sabha_rag.config import DATA_DIR
 
@@ -17,18 +18,48 @@ def canonical(row):
 def stable_id(row):
     return 'RS_K_'+hashlib.sha256(canonical(row).encode()).hexdigest()[:24]
 
-def path():return DATA_DIR/'rajya_sabha_kaggle'/'records.db'
+def path():
+    db = DATA_DIR / "rajya_sabha_kaggle/records.db"
+    archive = db.with_suffix(".db.xz")
+    return archive if archive.is_file() and not db.is_file() else db
+
 
 def manifest():
-    try:return json.loads(path().with_name('manifest.json').read_text(encoding='utf-8'))
+    try:return json.loads((DATA_DIR/'rajya_sabha_kaggle'/'manifest.json').read_text(encoding='utf-8'))
     except (OSError,ValueError):return {}
 
+_snapshot_lock = Lock()
+_snapshot_db = None
+
+
+@contextmanager
 def connect():
-    return sqlite3.connect(path().resolve().as_uri()+'?mode=ro',uri=True)
+    """Share a single immutable historical index across serverless requests."""
+    global _snapshot_db
+    file = path()
+    if file.suffix != ".xz":
+        with closing(sqlite3.connect(file.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+            yield db
+        return
+    import lzma
+    with _snapshot_lock:
+        if _snapshot_db is None:
+            db = sqlite3.connect(":memory:", check_same_thread=False)
+            try:
+                with lzma.open(file) as stream:
+                    db.deserialize(stream.read())
+                db.execute("PRAGMA query_only=ON")
+                db.execute("PRAGMA temp_store=MEMORY")
+            except Exception:
+                db.close()
+                raise
+            _snapshot_db = db
+        yield _snapshot_db
+
 
 def get_record(question_id):
     if not path().exists():return None
-    with closing(connect()) as db:
+    with connect() as db:
         row=db.execute('SELECT record FROM records WHERE question_id=?',(question_id,)).fetchone()
     return json.loads(row[0]) if row else None
 
@@ -67,5 +98,5 @@ def search(query,limit=10,session=None,ministry=None,mp_names=None,record_year=N
         filters.append('EXISTS (SELECT 1 FROM json_each(r.members) WHERE value IN ('+','.join('?' for _ in mp_names)+'))');args.extend(mp_names)
     sql='SELECT r.record,bm25(docs,5.0,1.0) AS score FROM docs JOIN records r ON r.rowid=docs.rowid WHERE '+' AND '.join(filters)+' ORDER BY score,r.question_id LIMIT ?'
     args.append(limit)
-    with closing(connect()) as db:rows=db.execute(sql,args).fetchall()
+    with connect() as db:rows=db.execute(sql,args).fetchall()
     return [json.loads(row[0]) for row in rows]

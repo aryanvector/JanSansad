@@ -10,6 +10,7 @@ from urllib.error import URLError
 from pathlib import Path
 from fastapi import APIRouter,HTTPException
 from pydantic import BaseModel,Field
+import os
 from lok_sabha_rag.config import DATA_DIR
 from lok_sabha_rag.core import kaggle_store
 from lok_sabha_rag.core.pdf_links import mapping,verified_document
@@ -30,6 +31,7 @@ def find_record(qid):
     return None
 
 def store_result(qid,entry,reason=None):
+    if not os.access(DATA_DIR, os.W_OK):return
     with _write_lock:
         data=dict(mapping());data['links']=dict(data.get('links',{}));data['unmatched']=dict(data.get('unmatched',{}))
         if entry:data['links'][qid]=entry;data['unmatched'].pop(qid,None)

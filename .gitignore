@@ -12,6 +12,10 @@ wheels/
 
 # Environment & secrets
 .env
+.env.*
+*.dp
+*.pem
+*.key
 !.env.example
 
 # IDE / OS
@@ -73,3 +77,7 @@ tmp/
 =5,
 *.log
 *.snapshot
+
+# Generated cloud archives and project links
+/src/lok_sabha_rag/resources/catalogues/
+.vercel/

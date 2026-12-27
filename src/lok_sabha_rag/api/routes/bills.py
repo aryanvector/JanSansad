@@ -1,4 +1,5 @@
 from typing import Literal
+import os
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
@@ -76,6 +77,9 @@ def pdf(bill_id:str,version:BillVersion='introduced'):
     row=record(bill_id)
     try:
         data=documents.cached(row,version)
+        if not data and os.getenv("VERCEL"):
+            # A different worker may have served the document preparation request.
+            data=documents.prepare(row,version)
         if not data:raise HTTPException(404,'Load this document before opening the cached PDF.')
         return FileResponse(documents.folder(row,version)/'original.pdf',media_type='application/pdf',
                             filename=bill_id+'-'+version+'.pdf',content_disposition_type='inline')
@@ -85,7 +89,10 @@ def pdf(bill_id:str,version:BillVersion='introduced'):
 @router.get('/bills/{bill_id}/pages/{page}')
 def page_text(bill_id:str,page:int,version:BillVersion='introduced'):
     try:
-        data=documents.cached(record(bill_id),version)
+        row=record(bill_id)
+        data=documents.cached(row,version)
+        if not data and os.getenv('VERCEL'):
+            data=documents.prepare(row,version)
         if not data or not 1<=page<=data['page_count']:raise HTTPException(404,'Page not found. Load the selected PDF first.')
         return {**data['pages'][page-1],'version_label':data['version_label'],'source_url':data['source_url']}
     except documents.DocumentError as error:raise HTTPException(error.status,str(error)) from None
