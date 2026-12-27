@@ -50,7 +50,7 @@ html[data-theme=dark] body .parliament-art{background:transparent}
 .error{border-radius:8px;margin-top:20px}.error.visible{animation:reveal .25s ease-out}.bill-intro{margin-top:24px}.bill-intro h1{font-size:44px}.bill-filters,html[data-theme=dark] .bill-filters{background:var(--color-surface);border:1px solid var(--color-border);border-top:3px solid var(--color-accent);border-radius:10px;box-shadow:none;padding:22px}.bill-primary,html[data-theme=dark] button.bill-primary{background:#b85a34;color:#fff;border-color:#b85a34}.bill-tabs button[aria-pressed=true]{background:var(--color-accent-subtle);color:var(--color-accent)}
 :focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
 .workspace-guide>div{display:block}
-body:has(.results.visible) .research-intro{min-height:0}body:has(.results.visible) .research-intro h1{font-size:30px}body:has(.results.visible) .research-intro h1 br{display:none}
+
 @keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .research-intro,.search-form{animation:reveal .45s ease-out both}.search-form{animation-delay:.07s}
 @media(min-width:1500px){.container,.bills-container{padding-left:70px;padding-right:70px}}

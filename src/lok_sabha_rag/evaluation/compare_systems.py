@@ -44,7 +44,7 @@ def load_ablation():
     tree=Disable().visit(tree);ast.fix_missing_locations(tree)
     if counts!={'table_bonus':1,'recovery':1,'unit_carryover':1}:
         raise ValueError('Ablation source blocks differ from the frozen method definition')
-    namespace={'__name__':'frozen_scope_ablation'}
+    namespace={'__name__':'frozen_scope_ablation', '__package__':scoped_retrieval.__package__}
     exec(compile(tree,'<frozen_scope_ablation>','exec'),namespace)
     return namespace['retrieve_scoped'],dict(counts)
 

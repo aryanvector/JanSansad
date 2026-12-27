@@ -330,7 +330,34 @@ function showError(message) {
     elements.error.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+function offerSearchOptions(payload) {
+    const actions = document.getElementById('retry-options');
+    const house = document.getElementById('house-select');
+    const content = document.getElementById('content-select');
+    function retry(label, change) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.addEventListener('click', () => {
+            change();
+            elements.queryInput.focus({preventScroll:true});
+            elements.form.requestSubmit();
+        });
+        actions.append(button);
+    }
+    if (payload.house !== 'both' || payload.content_type !== 'all' || payload.mp_names || payload.ministry) {
+        retry('Search both Houses · All records', () => {
+            house.value = 'both';
+            content.value = 'all';
+            house.dispatchEvent(new Event('change'));
+            content.dispatchEvent(new Event('change'));
+        });
+    }
+    retry('Edit search', () => elements.queryInput.focus());
+}
+
 function hideError() {
+    document.getElementById('retry-options').replaceChildren();
     elements.error.classList.remove('visible');
 }
 
@@ -345,6 +372,7 @@ function formatCitations(text, evidenceGroups) {
         if (group.subject) tipParts.push(group.subject);
         const meta = [];
         meta.push(group.house === 'rajya_sabha' ? 'Rajya Sabha' : 'Lok Sabha');
+        if (group.date) meta.push(group.date);
         if (group.lok_no) meta.push(`Lok ${group.lok_no}`);
         if (group.session_no) meta.push(`Session ${group.session_no}`);
         if (group.ques_no) meta.push(`Q${group.ques_no}`);
@@ -353,7 +381,7 @@ function formatCitations(text, evidenceGroups) {
         if (meta.length) tipParts.push(meta.join(' Â· '));
         const tipText = tipParts.join('\n');
         const pdfUrl = group.pdf_url || group.document_url || group.source_url || '';
-        return `<sup class="citation" data-index="${num}" data-tip="${tipText.replace(/"/g, '&quot;')}" data-pdf="${pdfUrl}">${match}</sup>`;
+        return `<sup class="citation" data-index="${num}" data-tip="${escapeHtml(tipText)}" data-pdf="${escapeHtml(pdfUrl)}">${match}</sup>`;
     });
 }
 
@@ -444,10 +472,48 @@ function renderAnswer(answer, evidenceGroups, coverage = null, sourceScope = nul
     const html = safeMarkdown(answer);
     elements.answerContent.innerHTML = formatCitations(html, evidenceGroups);
 
+    const cited = new Set();
+    const sources = document.createElement('details');
+    sources.className = 'answer-sources';
+    const summary = document.createElement('summary');
+    sources.append(summary);
     elements.answerContent.querySelectorAll('.citation').forEach(el => {
+        const group = evidenceGroups?.find(g => g.group_index === Number(el.dataset.index));
+        if (!group) return;
+        if (!cited.has(group.group_index)) {
+            cited.add(group.group_index);
+            const row = document.createElement('div');
+            const passage = document.createElement('button');
+            passage.type = 'button';
+            passage.textContent = '[Q' + group.group_index + '] ' + (group.subject || 'Read passage');
+            passage.onclick = () => scrollToEvidence(group.group_index);
+            const meta = document.createElement('small');
+            meta.textContent = [group.house === 'rajya_sabha' ? 'Rajya Sabha' : 'Lok Sabha', group.date, group.ministry].filter(Boolean).join(' · ');
+            row.append(passage,meta);
+            const url = group.pdf_url || group.document_url || group.source_url;
+            if (url && /^https?:\/\//i.test(url)) {
+                const link = document.createElement('a');
+                link.href = url;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = group.pdf_url ? 'View official PDF' : 'View source';
+                row.append(link);
+            }
+            sources.append(row);
+        }
         el.addEventListener('click', () => {
             const index = parseInt(el.dataset.index, 10);
             scrollToEvidence(index);
+        });
+
+        el.tabIndex = 0;
+        el.setAttribute('role','button');
+        el.setAttribute('aria-label', 'Read supporting passage Q' + el.dataset.index);
+        el.addEventListener('keydown', event => {
+            if (event.target === el && ['Enter', ' '].includes(event.key)) {
+                event.preventDefault();
+                el.click();
+            }
         });
 
         // Hover tooltip
@@ -455,14 +521,19 @@ function renderAnswer(answer, evidenceGroups, coverage = null, sourceScope = nul
             const tooltip = document.createElement('div');
             tooltip.className = 'citation-tooltip';
             const lines = el.dataset.tip.split('\n');
-            let tipHTML = lines.map(l => `<div>${l}</div>`).join('');
-            if (el.dataset.pdf) {
-                tipHTML += `<a href="${el.dataset.pdf}" target="_blank" class="citation-tooltip-pdf" onclick="event.stopPropagation()">View PDF &rarr;</a>`;
+            let tipHTML = lines.map(l => `<div>${escapeHtml(l)}</div>`).join('');
+            if (/^https?:\/\//i.test(el.dataset.pdf)) {
+                tipHTML += `<a href="${escapeHtml(el.dataset.pdf)}" target="_blank" rel="noopener noreferrer" class="citation-tooltip-pdf" onclick="event.stopPropagation()">View source &rarr;</a>`;
             }
             tooltip.innerHTML = tipHTML;
             el.appendChild(tooltip);
         }
     });
+    if (cited.size) {
+        summary.textContent = 'Cited records (' + cited.size + ')';
+        sources.open = cited.size <= 3;
+        elements.answerContent.append(sources);
+    }
 }
 
 // --- Synthesizing indicator ---
@@ -614,7 +685,11 @@ function scrollToEvidence(index) {
     if (card) {
         document.querySelectorAll('.evidence-card').forEach(c => c.classList.remove('highlighted'));
         card.classList.add('highlighted');
-        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const toggle = card.querySelector('.card-expand-toggle');
+        const passage = card.querySelector('.card-text');
+        if (!passage.classList.contains('visible')) toggle.click();
+        toggle.focus({preventScroll:true});
+        card.scrollIntoView({ behavior: 'instant', block: 'start' });
         setTimeout(() => card.classList.remove('highlighted'), 2000);
     }
 }
@@ -664,6 +739,7 @@ function buildChips(group) {
     }
     if (group.date) chips.push({label:group.date,type:"default"});
 
+    if (group.house === 'lok_sabha' && !group.lok_no) chips.push({label:'Lok Sabha',type:'default'});
     if (group.lok_no) {
         chips.push({ label: `Lok Sabha ${group.lok_no}`, type: 'default' });
     }
@@ -834,7 +910,7 @@ function renderEvidenceCardsGrouped(evidenceGroups) {
                 <div class="card-meta">${metaText.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
                 <div class="card-footer">
                     <div class="card-secondary">${renderChipsHTML(secondaryChips)}</div>
-                    ${(group.pdf_url || group.document_url || group.source_url) ? `<a href="${escapeHtml(group.pdf_url || group.document_url || group.source_url)}" target="_blank" rel="noopener noreferrer" class="card-link" onclick="event.stopPropagation()">${group.pdf_url ? "View PDF" : group.document_url ? "View document" : group.content_type === "debate" ? "Official record" : "Dataset source"}</a>` : ""}
+                    ${(group.pdf_url || group.document_url || group.source_url) ? `<a href="${escapeHtml(group.pdf_url || group.document_url || group.source_url)}" target="_blank" rel="noopener noreferrer" class="card-link" onclick="event.stopPropagation()">${group.pdf_url ? "View official PDF" : group.document_url ? "View document" : group.content_type === "debate" ? "Official record" : "Dataset source"}</a>` : ""}
                 </div>
             </div>
             <div class="card-expand">
@@ -911,7 +987,7 @@ function renderEvidenceCardsFlat(evidence) {
                 <div class="card-meta">${metaText.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
                 <div class="card-footer">
                     <div class="card-secondary">${renderChipsHTML(secondaryChips)}</div>
-                    ${(group.pdf_url || group.document_url || group.source_url) ? `<a href="${escapeHtml(group.pdf_url || group.document_url || group.source_url)}" target="_blank" rel="noopener noreferrer" class="card-link" onclick="event.stopPropagation()">${group.pdf_url ? "View PDF" : group.document_url ? "View document" : group.content_type === "debate" ? "Official record" : "Dataset source"}</a>` : ""}
+                    ${(group.pdf_url || group.document_url || group.source_url) ? `<a href="${escapeHtml(group.pdf_url || group.document_url || group.source_url)}" target="_blank" rel="noopener noreferrer" class="card-link" onclick="event.stopPropagation()">${group.pdf_url ? "View official PDF" : group.document_url ? "View document" : group.content_type === "debate" ? "Official record" : "Dataset source"}</a>` : ""}
                 </div>
             </div>
             <div class="card-expand">
@@ -1101,6 +1177,14 @@ async function handleSubmit(e) {
 
         if (!response.ok) {
             const err = await response.json().catch(() => ({}));
+            if (response.status === 404 && err.detail?.startsWith('No results found')) {
+                const house = document.getElementById('house-select').selectedOptions[0].text;
+                const content = document.getElementById('content-select').selectedOptions[0].text;
+                hideSynthesizingIndicator();
+                showError(`No matches in ${house} (${content}) for this search.`);
+                offerSearchOptions(payload);
+                return;
+            }
             throw new Error(err.detail || `Request failed (${response.status})`);
         }
 
@@ -1132,6 +1216,9 @@ async function handleSubmit(e) {
         showError(err.message);
     } finally {
         setLoading(false);
+        if (elements.results.classList.contains('visible')) {
+            elements.results.scrollIntoView({block: 'start', behavior: 'instant'});
+        }
     }
 }
 
@@ -1206,6 +1293,13 @@ document.addEventListener('keydown', (e) => {
 
 // --- Init ---
 
+const billTopic = new URLSearchParams(location.search).get('topic');
+if (billTopic && location.hash === '#query-input') {
+    elements.queryInput.value = billTopic.slice(0, 300);
+    document.getElementById('house-select').value = 'both';
+    document.getElementById('content-select').value = 'all';
+    elements.queryInput.focus({preventScroll:true});
+}
 if (!document.documentElement.classList.contains('opening-pending')) elements.queryInput.focus({ preventScroll: true });
 async function refreshHouse() {
     const house = document.getElementById('house-select').value;

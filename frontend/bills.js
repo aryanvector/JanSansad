@@ -46,7 +46,11 @@ async function load(){
   const response=await fetch('/api/bills?'+params,{signal:controller.signal});if(!response.ok)throw Error('Could not load bill records. Please try again.');
   const data=await response.json();if(controller.signal.aborted)return;
   state.total=data.total;$('bill-result-count').textContent=`${data.total.toLocaleString()} matching records`;
-  $('bill-results').innerHTML=data.records.length?data.records.map(card).join(''):'<p class="bill-empty">No bills match these filters. Try a shorter title or reset the filters.</p>';
+  $('bill-results').innerHTML=data.records.length?data.records.map(card).join(''):'<p class="bill-empty">No matching bill records. Search by title, ministry or number, or reset the filters. <a href="/#query-input">Search questions &amp; debates</a></p>';
+  const retry = $('bill-results').querySelector('.bill-empty a');
+  if (retry && params.get('query').trim()) {
+    retry.href = '/?' + new URLSearchParams({topic:params.get('query').trim()}) + '#query-input';
+  }
   document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.tab===state.tab));b.querySelector('span').textContent=data.counts[b.dataset.tab].toLocaleString();});
   $('bill-page').textContent=data.total?`Page ${state.page} of ${Math.ceil(data.total/12)}`:'No results';
   $('bill-prev').disabled=state.page<=1;$('bill-next').disabled=state.page*12>=data.total;

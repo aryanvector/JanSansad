@@ -15,6 +15,7 @@ from lok_sabha_rag.core.ai_provider import GenerationError
 from lok_sabha_rag.core.temporal_retrieval import retrieve_comparison, period_coverage, coverage_context
 from lok_sabha_rag.core.scoped_retrieval import retrieve_scoped, scope_context
 from lok_sabha_rag.core.answer_checks import generate_checked
+from lok_sabha_rag.core.search_terms import search_terms
 from lok_sabha_rag.core.relevance import relevant_items, NO_RESULTS
 from lok_sabha_rag.api.schemas import (
     SynthesizeRequest,
@@ -83,7 +84,8 @@ def _log_retrieval(
 def synthesize(req: SynthesizeRequest) -> SynthesizeResponse:
     filters = dict(lok=req.lok, session=req.session, ministry=req.ministry,
         mp_names=req.mp_names, house=req.house, content_type=req.content_type)
-    scoped = retrieve_scoped(retriever, req.query, req.top_k, req.top_n,
+    lookup = search_terms(req.query)
+    scoped = retrieve_scoped(retriever, lookup, req.top_k, req.top_n,
         req.chunks_per_question, **filters)
     source_scope = None
     if scoped is not None:
@@ -91,7 +93,7 @@ def synthesize(req: SynthesizeRequest) -> SynthesizeResponse:
         years = []
     else:
         items, years = retrieve_comparison(retriever,
-        query=req.query,
+        query=lookup,
         top_k=req.top_k,
         lok=req.lok,
         session=req.session,
@@ -101,7 +103,7 @@ def synthesize(req: SynthesizeRequest) -> SynthesizeResponse:
         content_type=req.content_type,
         )
 
-    items = relevant_items(req.query, items)
+    items = relevant_items(lookup, items)
     if not items:
         raise HTTPException(
             status_code=404,

@@ -155,13 +155,13 @@ def test_synthesis_exposes_coverage_and_passes_the_selected_years_to_context():
         year = kwargs['record_year']
         return [_extract_evidence(NS(id=str(year), payload={
             'question_id': str(year), 'date': f'{year}-04-04',
-            'text': f'Dated evidence for {year}', 'source': {'chunk_index': 0},
+            'text': f'Railway safety evidence for {year}', 'source': {'chunk_index': 0},
             'ques_no': 1, 'lok_no': 18, 'session_no': 1,
         }), score=.9)]
     generator = Mock()
     generator.generate.return_value = 'Compared sources [Q1][Q2].'
     with patch.object(r, 'search', side_effect=search), patch.object(r, '_count_total_chunks', return_value=1), patch.object(r, '_fetch_leading_chunks', return_value=[]), patch.object(route, 'retriever', r), patch.object(route, 'synthesizer', generator):
-        result = route.synthesize(SynthesizeRequest(query='Compare parliamentary answers in 2025 and 2026', top_n=2))
+        result = route.synthesize(SynthesizeRequest(query='Compare railway safety in parliamentary answers in 2025 and 2026', top_n=2))
     assert result.period_coverage['records_in_context'] == {'2025': 1, '2026': 1}
     assert not result.period_coverage['missing_years']
     assert 'COMPARISON SOURCE COVERAGE' in generator.generate.call_args.kwargs['context']

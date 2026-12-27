@@ -4,7 +4,8 @@ import time
 import threading
 from datetime import datetime,timezone
 from urllib.parse import urlparse
-from urllib.request import Request,urlopen,build_opener,HTTPRedirectHandler
+from urllib.request import Request, HTTPRedirectHandler
+from lok_sabha_rag.core.https_client import urlopen, build_opener
 from fastapi import APIRouter,HTTPException
 from fastapi.responses import Response
 from lok_sabha_rag.api.routes import profiles
@@ -33,6 +34,7 @@ def directory():
         for row in (entry or {}).get('data',[]):
             code=int(row['mpCode']);extra=current.get(code,{})
             members[code]={'name':profiles.clean(row.get('mpName') or row.get('name')),
+                'sitting':code in current if sitting else None,
                 'party':profiles.clean(row.get('partyName')),'state':profiles.clean(extra.get('STATE_NAME')),
                 'photo_url':safe_photo(extra.get('PHOTO_DSP')),'retrieved_at':datetime.fromtimestamp(entry['time'],timezone.utc).isoformat()}
             for name in (row.get('mpName'),row.get('name')):

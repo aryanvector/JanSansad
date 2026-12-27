@@ -4,9 +4,8 @@
 <script src="/static/navigation-intro.js?v=1"></script>
 <script>if(!window.janSansadInternalNavigation){document.documentElement.classList.add('opening-pending');window.openSansadFallback=setTimeout(function(){document.documentElement.classList.remove('opening-pending');document.getElementById('opening')?.remove();document.querySelector('.container')?.removeAttribute('inert');},6000);}</script>
 <style>html.opening-pending{overflow:hidden}html.opening-pending body{background:#07100c}html.opening-pending .container{visibility:hidden}#opening{display:none}html.opening-pending #opening{display:block;position:fixed;inset:0;z-index:10000;background:#07100c}</style>
-<link rel="preload" as="image" href="/static/JanSansad_Exact_Artwork.svg">
 <link rel="preload" as="image" href="/static/parliament-chamber.webp">
-<script src="/static/opening.js?v=3" defer></script>
+<script src="/static/opening.js?v=5" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JanSansad — Parliamentary Research | देश की बैठक</title>
@@ -16,11 +15,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/styles.css?v=22">
     <link rel="stylesheet" href="/static/bills.css?v=1">
-    <link rel="stylesheet" href="/static/workspace.css?v=3">
+    <link rel="stylesheet" href="/static/workspace.css?v=4">
 <link rel="stylesheet" href="/static/theme.css?v=1">
-    <link rel="stylesheet" href="/static/experience.css?v=1">
-    <link rel="stylesheet" href="/static/chamber.css?v=1">
-<link rel="stylesheet" href="/static/jansansad.css?v=4">
+    <link rel="stylesheet" href="/static/experience.css?v=2">
+    <link rel="stylesheet" href="/static/chamber.css?v=2">
+<link rel="stylesheet" href="/static/jansansad.css?v=5">
+    <link rel="stylesheet" href="/static/home.css?v=2">
 <meta name="description" content="जनसंसद | JanSansad — देश की बैठक (Desh Ki Baithak). Explore parliamentary questions, debates, bills and source-linked AI research.">
 <meta property="og:title" content="जनसंसद | JanSansad — देश की बैठक">
 <meta property="og:description" content="Desh Ki Baithak — AI-powered parliamentary research.">
@@ -28,14 +28,11 @@
 </head>
 <body class="home-page">
 <div id="opening" aria-label="JanSansad opening animation">
-  <div class="opening-paper"></div>
-  <img class="opening-logo" src="/static/JanSansad_Exact_Artwork.svg" alt="JanSansad Parliament logo" width="1536" height="1024">
   <svg class="opening-veil" width="100%" height="100%" aria-hidden="true">
     <defs><linearGradient id="opening-shade" x2="0" y2="1"><stop stop-color="#1b3026"/><stop offset="1" stop-color="#030605"/></linearGradient>
     <mask id="keyhole-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/><path id="keyhole" fill="black" d="M -32 -20 A 60 60 0 1 1 32 -20 L 55 126 L -55 126 Z"/></mask></defs>
     <rect width="100%" height="100%" fill="url(#opening-shade)" mask="url(#keyhole-mask)"/>
   </svg>
-  <div class="opening-caption"><span>जनसंसद | JanSansad</span><small>देश की बैठक · Desh Ki Baithak</small><span class="opening-rule" aria-hidden="true">◇──</span></div>
   <button type="button" id="skip-opening">Skip intro <span aria-hidden="true">↗</span></button>
 </div>
     <div class="container">
@@ -54,21 +51,16 @@
                 <div class="hero-shade" aria-hidden="true"></div>
                 <div class="hero-bottom">
                   <div class="hero-heading"><p class="eyebrow">जनसंसद | JanSansad · देश की बैठक</p><h1 id="research-title">Understand Parliament.<br><em>Empower Democracy.</em></h1></div>
-                  <div class="hero-action"><p class="intro-copy">Explore parliamentary questions, government responses, and public policy through intelligent AI-powered search.</p><a class="explore-cta" href="#research-desk">Explore Parliament <span aria-hidden="true">↗</span></a></div>
-                </div>
-                <a class="scroll-cue" href="#research-desk" aria-label="Scroll to parliamentary search">SCROLL TO DISCOVER <span aria-hidden="true">↓</span></a>
-            </section>
-            <div id="research-desk" class="desk-heading"><p class="eyebrow">01 / THE RESEARCH DESK</p><h2>Ask a better question.<br><em>Find the original answer.</em></h2><p>Two Houses. A public record. Evidence you can follow.</p></div>
-            <nav class="library-switcher" aria-label="Choose a research section"><div class="library-switcher-heading"><span>EXPLORE PARLIAMENT</span><small>Choose your research section</small></div><div class="library-cards"><a class="library-card" href="#query-input" aria-current="page"><span class="guide-number">01 / THE DISCUSSION</span><h2>Questions & debates</h2><p>Search Lok Sabha and Rajya Sabha questions, answers and debates.</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="library-card" href="/bills"><span class="guide-number">02 / THE LEGISLATION</span><h2>Bills & Acts</h2><p>Explore bills, legislative milestones and official documents.</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="library-card" href="/ministers"><span class="guide-number">03 / THE PEOPLE</span><h2>Ministers & portfolios</h2><p>Find ministers and the departments behind government decisions.</p><span class="card-arrow" aria-hidden="true">↗</span></a></div></nav>
-<form id="search-form" class="search-form">
-                <label class="search-label" for="query-input">YOUR RESEARCH STARTS WITH A QUESTION</label>
+                  <div class="hero-action"><p class="intro-copy">Search questions, government replies and debates from both Houses of Parliament.</p></div>
+                <form id="search-form" class="search-form">
+                <label class="search-label" for="query-input">SEARCH PARLIAMENTARY RECORDS</label>
                 <div class="search-box">
                     <div class="input-wrapper">
                         <input
                             type="text"
                             id="query-input"
                             name="query"
-                            placeholder="What has Parliament said about…?"
+                            placeholder="Ask or search by topic"
                             autocomplete="off"
                         >
                         <div id="mp-dropdown" class="mp-dropdown"></div>
@@ -114,6 +106,12 @@
                 <p class="search-help">Search by topic, or type <kbd>mp:</kbd> for a member and <kbd>min:</kbd> for a ministry.</p>
                 <p id="search-feedback" class="search-feedback" role="status" aria-live="polite"></p>
             </form>
+                </div>
+                <a class="scroll-cue" href="#research-desk" aria-label="Browse research sections">SCROLL TO DISCOVER <span aria-hidden="true">↓</span></a>
+            </section>
+            <div id="research-desk" class="desk-heading"><p class="eyebrow">01 / THE RESEARCH DESK</p><h2>Ask a better question.<br><em>Find the original answer.</em></h2><p>Two Houses. A public record. Evidence you can follow.</p></div>
+            <nav class="library-switcher" aria-label="Choose a research section"><div class="library-switcher-heading"><span>EXPLORE PARLIAMENT</span><small>Choose your research section</small></div><div class="library-cards"><a class="library-card" href="#query-input" aria-current="page"><span class="guide-number">01 / THE DISCUSSION</span><h2>Questions & debates</h2><p>Search Lok Sabha and Rajya Sabha questions, answers and debates.</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="library-card" href="/bills"><span class="guide-number">02 / THE LEGISLATION</span><h2>Bills & Acts</h2><p>Explore bills, legislative milestones and official documents.</p><span class="card-arrow" aria-hidden="true">↗</span></a><a class="library-card" href="/ministers"><span class="guide-number">03 / THE PEOPLE</span><h2>Ministers & portfolios</h2><p>Find ministers and the departments behind government decisions.</p><span class="card-arrow" aria-hidden="true">↗</span></a></div></nav>
+
             <div class="explore-prompts" aria-label="Example topics"><span>TRY A TOPIC</span><button type="button" data-topic="Railway safety">Railway safety <span aria-hidden="true">↗</span></button><button type="button" data-topic="Education policy">Education policy <span aria-hidden="true">↗</span></button><button type="button" data-topic="Climate change">Climate change <span aria-hidden="true">↗</span></button></div>
             <details class="coverage-details"><summary>Data coverage &amp; AI availability</summary>
             <p id="coverage-note" class="coverage-note" aria-live="polite"></p>
@@ -151,6 +149,7 @@
             <section id="error" class="error">
                 <div class="error-content">
                     <p id="error-message"></p>
+                    <div id="retry-options"></div>
                 </div>
             </section>
         </main>
@@ -207,7 +206,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="/static/coverage.js?v=2"></script>
-    <script src="/static/app.js?v=32"></script>
+    <script src="/static/app.js?v=34"></script>
     <script src="/static/profiles.js?v=8"></script>
     <script src="/static/workspace.js?v=1"></script>
 </body>

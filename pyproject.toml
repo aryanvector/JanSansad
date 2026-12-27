@@ -11,9 +11,10 @@ dependencies = [
     "openai>=2.21.0",
     "python-dotenv>=1.0.0",
     "pypdf>=5,<7",
-    "qdrant-client[fastembed]>=1.16.2",
+    "qdrant-client[fastembed]>=1.16.2,<1.18",
     "sse-starlette>=3.2.0",
     "tqdm>=4.60.0",
+    "truststore>=0.10; sys_platform == 'win32'",
     "typer>=0.21.2",
     "uvicorn>=0.41.0",
 ]

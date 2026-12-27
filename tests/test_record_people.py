@@ -1,4 +1,5 @@
 import json
+from contextlib import closing
 import sqlite3
 import tempfile
 import unittest
@@ -68,7 +69,7 @@ class PeopleTests(unittest.TestCase):
 
     def test_similar_bill_and_wrong_year_not_matched(self):
         dbfile=Path(self.temp.name)/'debates.db'
-        with sqlite3.connect(dbfile) as db:
+        with closing(sqlite3.connect(dbfile)) as db, db:
             db.execute('CREATE TABLE records(date TEXT,record TEXT)')
             for i,title in enumerate(('The Example Bill, 2023 (Introduced)','The Example Amendment Bill, 2023 (Introduced)','The Example Bill, 2024 (Introduced)')):
                 r={**debate(),'question_id':f'LS_D_{i}','subject':title};db.execute('INSERT INTO records VALUES(?,?)',(r['date'],json.dumps(r)))

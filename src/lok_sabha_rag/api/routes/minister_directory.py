@@ -22,5 +22,15 @@ def profile(member_id:str):
     ls=profiles.person(row['name'],members,aliases,'18')
     rs=rs_profiles.person(row['name'])
     matches=[p for p in (dict(ls,profile_house='lok_sabha'),rs) if p['matched']]
-    if len(matches)==1:return matches[0]
+    current = []
+    if ls['matched']:
+        lok_member = members[ls['id']]
+        if str(lok_member.get('status')).casefold() == 'sitting':
+            current.append(dict(ls, profile_house='lok_sabha'))
+    if rs['matched'] and rs.get('sitting') is True:
+        current.append(rs)
+    if len(current) == 1:
+        return current[0]
+    if not current and len(matches) == 1:
+        return matches[0]
     return {'name':row['name'],'matched':False,'profile_note':'No single parliamentary identity could be verified. Refer to the official portfolio source.'}

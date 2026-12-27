@@ -7,9 +7,11 @@ import json
 import re
 import threading
 import time
+from uuid import uuid4
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from lok_sabha_rag.core.https_client import urlopen
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException
@@ -52,9 +54,16 @@ def cached_json(key, url):
     try:
         entry = {'time': time.time(), 'data': fetch_json(url), 'source': url}
         _cache_dir.mkdir(parents=True, exist_ok=True)
-        temp = path.with_suffix('.tmp')
-        temp.write_text(json.dumps(entry), encoding='utf-8')
-        temp.replace(path)
+        temp = path.with_suffix(f'.{uuid4().hex}.tmp')
+        try:
+            temp.write_text(json.dumps(entry), encoding='utf-8')
+            temp.replace(path)
+        except OSError:
+            # A successful official response is usable even if caching fails.
+            try:
+                temp.unlink(missing_ok=True)
+            except OSError:
+                pass
         return entry
     except Exception:
         return old

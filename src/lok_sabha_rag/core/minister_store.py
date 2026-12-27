@@ -2,6 +2,7 @@
 import json
 import re
 from functools import lru_cache
+from lok_sabha_rag.core.search_terms import search_terms
 from pathlib import Path
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / 'resources' / 'ministers.json'
@@ -25,7 +26,7 @@ def search(query='', level='all', jurisdiction='', portfolio='', rank='', page=1
     allowed={s['id'] for s in scopes}
     candidates=[r for r in data['records'] if r['jurisdiction_id'] in allowed]
     portfolios=sorted({p for r in candidates for p in r['portfolios'] if len(p)<=300},key=str.casefold)
-    words=re.findall(r'\w+',query.casefold())
+    words=re.findall(r'\w+',search_terms(query).casefold())
     chief_minister='cm' in words
     tokens=[t for t in words if t not in {'ministry','department','minister','of','for','the','and','who','is','cm'}]
     rows=[]

@@ -3,6 +3,7 @@
 import os
 
 from fastapi import APIRouter, HTTPException
+from lok_sabha_rag.core.search_terms import search_terms
 from lok_sabha_rag.core.relevance import relevant_items, NO_RESULTS
 
 from lok_sabha_rag.core.retriever import Retriever, EvidenceItem
@@ -45,8 +46,9 @@ def _log_retrieved_chunks(query: str, items: list[EvidenceItem], mp_names: list[
 
 @router.post("/search", response_model=SearchResponse)
 def search(req: SearchRequest) -> SearchResponse:
+    lookup = search_terms(req.query)
     items = retriever.search(
-        query=req.query,
+        query=lookup,
         top_k=req.top_k,
         lok=req.lok,
         session=req.session,
@@ -56,7 +58,7 @@ def search(req: SearchRequest) -> SearchResponse:
         content_type=req.content_type,
     )
 
-    items = relevant_items(req.query, items)
+    items = relevant_items(lookup, items)
     if not items:
         raise HTTPException(status_code=404, detail=NO_RESULTS)
 

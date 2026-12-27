@@ -12,18 +12,12 @@
   }
   if (!overlay || !hole || !content) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const paper = overlay.querySelector('.opening-paper');
-  const logo = overlay.querySelector('.opening-logo');
-  const caption = overlay.querySelector('.opening-caption');
   let raf, finished = false, scale = 1, started;
   const clamp = n => Math.max(0, Math.min(1, n));
   const position = () => {
     const w = innerWidth, h = innerHeight;
     const unit = Math.min(h / 600, w / 290);
     hole.setAttribute('transform', `translate(${w / 2} ${h / 2}) scale(${unit * scale})`);
-    logo.style.width = `${unit * 102}px`;
-    logo.style.top = `${h / 2 - unit * 70}px`;
-    caption.style.top = `${h / 2 + unit * 145}px`;
   };
   function finish() {
     if (finished) return;
@@ -46,31 +40,25 @@
   reduced.addEventListener('change', motionChanged);
   document.getElementById('skip-opening').addEventListener('click', finish);
   root.classList.add('opening-ready');
-  // In reduced motion the logo appears briefly, without zoom or parallax.
+  // Reduced motion goes straight to the page.
   function frame(now) {
     if (finished) return;
     if (started === undefined) started = now;
     const t = (now - started) / 1000;
     if (reduced.matches) {
-      if (t >= .35) return finish();
+      return finish();
     } else {
-      // Reference: quiet hold -> accelerating keyhole -> typography settling.
-      const expansion = clamp((t - .56) / 1.14);
+      // Start at the keyhole and keep the original expansion curve.
+      const expansion = clamp(t / 1.65);
       scale = 1 + 24 * Math.pow(expansion, 4);
       position();
-      caption.style.opacity = String(1 - clamp((t - .48) / .27));
-      paper.style.opacity = logo.style.opacity = String(1 - clamp((t - .68) / .24));
-      if (t >= 1.53) root.classList.add('hero-arriving');
-      if (t >= 1.75) return finish();
+      if (t >= 1.48) root.classList.add('hero-arriving');
+      if (t >= 1.70) return finish();
     }
     raf = requestAnimationFrame(frame);
   }
-  // Decode assets before starting; a bounded wait and head watchdog fail open.
-  const scene = document.querySelector('.hero-scene');
-  Promise.race([
-    Promise.allSettled([logo.decode(), ...(scene ? [scene.decode()] : [])]),
-    new Promise(resolve => setTimeout(resolve, 1200))
-  ]).then(() => { if (!finished) raf = requestAnimationFrame(frame); });
+  if (reduced.matches) finish();
+  else raf = requestAnimationFrame(frame);
   // A bfcache restore is not a new page load and must not replay the intro.
   addEventListener('pagehide', finish, {once:true});
 })();

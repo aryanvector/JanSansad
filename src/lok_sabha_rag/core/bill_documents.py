@@ -15,7 +15,8 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request
+from lok_sabha_rag.core.https_client import build_opener
 
 from lok_sabha_rag.config import DATA_DIR
 

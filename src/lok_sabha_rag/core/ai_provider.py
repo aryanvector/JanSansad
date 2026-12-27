@@ -3,7 +3,8 @@ import json
 import os
 import re
 from urllib.error import HTTPError,URLError
-from urllib.request import Request,build_opener,HTTPRedirectHandler
+from urllib.request import Request, HTTPRedirectHandler
+from lok_sabha_rag.core.https_client import build_opener
 
 
 class GenerationError(Exception):

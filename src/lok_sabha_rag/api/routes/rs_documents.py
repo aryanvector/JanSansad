@@ -4,7 +4,8 @@ import json
 import threading
 from datetime import datetime,timezone
 from urllib.parse import urlencode
-from urllib.request import Request,urlopen
+from urllib.request import Request
+from lok_sabha_rag.core.https_client import urlopen
 from urllib.error import URLError
 from pathlib import Path
 from fastapi import APIRouter,HTTPException

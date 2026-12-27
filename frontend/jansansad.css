@@ -77,3 +77,31 @@ body{background:#101e19;isolation:isolate}body::before{display:block;content:'';
 @supports not (backdrop-filter:blur(1px)){.search-form,.bill-filters{background:var(--color-surface)!important}.library-switcher{background:#e8dfc5}}
 
 .developer-credit{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding-top:18px;margin-top:16px;border-top:1px solid #ffffff25;font:400 12px Inter,sans-serif;color:#d2dccc}.developer-credit strong{font-weight:600;color:#edcf96}.developer-socials{display:flex;gap:10px;align-items:center}.developer-socials a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #d7dfc650;border-radius:50%;color:#e5dcc0;background:#ffffff09;transition:background .2s,color .2s}.developer-socials a:hover{background:#d7c797;color:#142b21}.developer-socials svg{width:18px;height:18px;fill:currentColor}.footer{flex-wrap:wrap}@media(max-width:420px){.developer-credit{flex-wrap:wrap;font-size:11px}}
+
+/* Explore Parliament: dark surfaces for all three research sections. */
+html[data-theme=dark] .library-switcher {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+}
+html[data-theme=dark] .library-switcher-heading small { color: var(--color-text-muted); }
+html[data-theme=dark] .library-card {
+    background: var(--color-surface-elevated);
+    border-color: var(--color-border);
+    color: var(--color-text) !important;
+}
+html[data-theme=dark] .library-card :is(.guide-number, p) {
+    color: var(--color-text-muted) !important;
+}
+html[data-theme=dark] .library-card:is(:hover, :focus-visible) {
+    background: #243c31;
+    border-color: var(--color-accent);
+}
+html[data-theme=dark] .library-card[aria-current=page] {
+    background: #214634;
+    border-color: #71917b;
+    color: #fff6df !important;
+}
+html[data-theme=dark] .library-card[aria-current=page] :is(.guide-number, p) {
+    color: #e4e7cf !important;
+}

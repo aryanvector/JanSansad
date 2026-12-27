@@ -2,7 +2,8 @@
 import hashlib
 import json
 from datetime import datetime,timezone
-from urllib.request import Request,build_opener,HTTPRedirectHandler
+from urllib.request import Request, HTTPRedirectHandler
+from lok_sabha_rag.core.https_client import build_opener
 from urllib.parse import urlparse
 from lok_sabha_rag.core import bill_documents
 

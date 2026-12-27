@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-10-25T12:59:31.510642+00:00",
+  "generated_at": "2026-12-08T10:03:46.510460+00:00",
   "jurisdictions": [
     {
       "id": "union",
       "name": "Union Government",
       "level": "union",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
       "status": "snapshot",
       "status_label": "Official-source snapshot",
-      "note": "Names were checked against the 15 October Cabinet Secretariat PDF. Portfolio transcription uses the readable 25 July PMO table and has not been independently validated for every subsequent portfolio change; consult the latest PDF.",
-      "record_count": 68,
-      "source_sha256": "ade2f8e3e10d9886be60015150be7d3632d0fc1a477e2db74d231fddc54fc394"
+      "note": "Names and portfolios transcribed from the dated Cabinet Secretariat roster.",
+      "record_count": 67,
+      "source_sha256": "2908af8da58c9a7e7a6a1b58ae68532f25e32514934f56d5396f5db0649eefa7"
     },
     {
       "id": "andhra-pradesh",
@@ -489,12 +489,10 @@
         "and All other portfolios not allocated to any Minister"
       ],
       "portfolio_text": "Prime Minister and also in-charge of: Ministry of Personnel, Public Grievances and Pensions; Department of Atomic Energy; Department of Space; All important policy issues; and All other portfolios not allocated to any Minister.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 0,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 0
     },
     {
       "id": "M_6905e19baa352b9a8a26",
@@ -507,12 +505,10 @@
         "Defence"
       ],
       "portfolio_text": "Minister of Defence.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 1,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 1
     },
     {
       "id": "M_8871868434d27a5530e7",
@@ -526,12 +522,10 @@
         "Cooperation"
       ],
       "portfolio_text": "Minister of Home Affairs; and Minister of Cooperation.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 2,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 2
     },
     {
       "id": "M_974fc7524a5a21e0b1a4",
@@ -544,12 +538,10 @@
         "Road Transport and Highways"
       ],
       "portfolio_text": "Minister of Road Transport and Highways.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 3,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 3
     },
     {
       "id": "M_483e4641e672b0b6131e",
@@ -563,12 +555,10 @@
         "Chemicals and Fertilizers"
       ],
       "portfolio_text": "Minister of Health and Family Welfare; and Minister of Chemicals and Fertilizers.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 4,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 4
     },
     {
       "id": "M_c6b6f03f00c7f98a0ac9",
@@ -582,12 +572,10 @@
         "Rural Development"
       ],
       "portfolio_text": "Minister of Agriculture and Farmers Welfare; and Minister of Rural Development.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 5,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 5
     },
     {
       "id": "M_08ed0b5f1e71ffda7eb5",
@@ -601,12 +589,10 @@
         "Corporate Affairs"
       ],
       "portfolio_text": "Minister of Finance; and Minister of Corporate Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 6,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 6
     },
     {
       "id": "M_fc7183722ac2408878e3",
@@ -619,12 +605,10 @@
         "External Affairs"
       ],
       "portfolio_text": "Minister of External Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 7,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 7
     },
     {
       "id": "M_a2034f7d8ea1df0e13bc",
@@ -638,12 +622,10 @@
         "Power"
       ],
       "portfolio_text": "Minister of Housing and Urban Affairs; and Minister of Power.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 8,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 8
     },
     {
       "id": "M_364f584398c1edd33467",
@@ -657,12 +639,10 @@
         "Steel"
       ],
       "portfolio_text": "Minister of Heavy Industries; and Minister of Steel.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 9,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 9
     },
     {
       "id": "M_2e92aa407fcc487a86d1",
@@ -675,12 +655,10 @@
         "Commerce and Industry"
       ],
       "portfolio_text": "Minister of Commerce and Industry.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 10,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 10
     },
     {
       "id": "M_d2d47487810b0b2e0222",
@@ -693,12 +671,10 @@
         "Micro, Small and Medium Enterprises"
       ],
       "portfolio_text": "Minister of Micro, Small and Medium Enterprises.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 11,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 11
     },
     {
       "id": "M_619cf0551429cd5ba9f0",
@@ -712,12 +688,10 @@
         "Fisheries, Animal Husbandry and Dairying"
       ],
       "portfolio_text": "Minister of Panchayati Raj; and Minister of Fisheries, Animal Husbandry and Dairying.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 12,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 12
     },
     {
       "id": "M_5a611c82e83907c9c32b",
@@ -730,12 +704,10 @@
         "Ports, Shipping and Waterways"
       ],
       "portfolio_text": "Minister of Ports, Shipping and Waterways.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 13,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 13
     },
     {
       "id": "M_c8da4de220acd148afba",
@@ -748,12 +720,10 @@
         "Social Justice and Empowerment"
       ],
       "portfolio_text": "Minister of Social Justice and Empowerment.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 14,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 14
     },
     {
       "id": "M_7bda7df288bccd7b29c4",
@@ -766,12 +736,10 @@
         "Civil Aviation"
       ],
       "portfolio_text": "Minister of Civil Aviation.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 15,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 15
     },
     {
       "id": "M_ceb784884419d62c710b",
@@ -785,13 +753,11 @@
         "New and Renewable Energy",
         "Education"
       ],
-      "portfolio_text": "Minister of Consumer Affairs, Food and Public Distribution; and Minister of New and Renewable Energy;and Minister of Education",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 16,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "portfolio_text": "Minister of Consumer Affairs, Food and Public Distribution; Minister of New and Renewable Energy; and Minister of Education.",
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 16
     },
     {
       "id": "M_50e69a4c2d94a7896dde",
@@ -804,12 +770,10 @@
         "Tribal Affairs"
       ],
       "portfolio_text": "Minister of Tribal Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 17,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 17
     },
     {
       "id": "M_e009de7b2abc20ab4113",
@@ -822,12 +786,10 @@
         "Textiles"
       ],
       "portfolio_text": "Minister of Textiles.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 18,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 18
     },
     {
       "id": "M_2ed620768bdcf039bc01",
@@ -842,12 +804,10 @@
         "Electronics and Information Technology"
       ],
       "portfolio_text": "Minister of Railways; Minister of Information and Broadcasting; and Minister of Electronics and Information Technology.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 19,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 19
     },
     {
       "id": "M_9c56ea0cb354aa281027",
@@ -861,12 +821,10 @@
         "Development of North Eastern Region"
       ],
       "portfolio_text": "Minister of Communications; and Minister of Development of North Eastern Region.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 20,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 20
     },
     {
       "id": "M_d9c79bd739a459d5cd80",
@@ -879,12 +837,10 @@
         "Environment, Forest and Climate Change"
       ],
       "portfolio_text": "Minister of Environment, Forest and Climate Change.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 21,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 21
     },
     {
       "id": "M_99ef20077e41cf16fc2e",
@@ -898,12 +854,10 @@
         "Tourism"
       ],
       "portfolio_text": "Minister of Culture; and Minister of Tourism.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 22,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 22
     },
     {
       "id": "M_f42b0d7dd2271fbb80ab",
@@ -915,13 +869,11 @@
       "portfolios": [
         "Women and Child Development"
       ],
-      "portfolio_text": "Minister of Women and Child Development",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 23,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "portfolio_text": "Minister of Women and Child Development.",
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 23
     },
     {
       "id": "M_6bfe701a714a893af058",
@@ -935,12 +887,10 @@
         "Minority Affairs"
       ],
       "portfolio_text": "Minister of Parliamentary Affairs; and Minister of Minority Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 24,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 24
     },
     {
       "id": "M_98470e33a85270920c72",
@@ -952,13 +902,11 @@
       "portfolios": [
         "Petroleum and Natural Gas"
       ],
-      "portfolio_text": "Minister of Petroleum and Natural Gas",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 25,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "portfolio_text": "Minister of Petroleum and Natural Gas.",
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 25
     },
     {
       "id": "M_7ae5c7288e9baccb31ea",
@@ -972,12 +920,10 @@
         "Youth Affairs and Sports"
       ],
       "portfolio_text": "Minister of Labour and Employment; and Minister of Youth Affairs and Sports.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 26,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 26
     },
     {
       "id": "M_034b2ce0d6b6379e28d4",
@@ -991,12 +937,10 @@
         "Mines"
       ],
       "portfolio_text": "Minister of Coal; and Minister of Mines.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 27,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 27
     },
     {
       "id": "M_fae2e038e34c7406a58e",
@@ -1009,12 +953,10 @@
         "Food Processing Industries"
       ],
       "portfolio_text": "Minister of Food Processing Industries.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 28,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 28
     },
     {
       "id": "M_c1ff0d939d19fc721976",
@@ -1027,12 +969,10 @@
         "Jal Shakti"
       ],
       "portfolio_text": "Minister of Jal Shakti.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 29,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 29
     },
     {
       "id": "M_523235ad39159d91ae73",
@@ -1047,12 +987,10 @@
         "Culture"
       ],
       "portfolio_text": "Minister of State (Independent Charge) of the Ministry of Statistics and Programme Implementation; Minister of State (Independent Charge) of the Ministry of Planning; and Minister of State in the Ministry of Culture.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 30,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 30
     },
     {
       "id": "M_181a1699b04ed96476b6",
@@ -1064,18 +1002,16 @@
       "portfolios": [
         "Science and Technology",
         "Earth Sciences",
-        "Prime Minister’s Office",
+        "Prime Minister's Office",
         "Personnel, Public Grievances and Pensions",
         "Department of Atomic Energy",
         "Department of Space"
       ],
-      "portfolio_text": "Minister of State (Independent Charge) of the Ministry of Science and Technology; Minister of State (Independent Charge) of the Ministry of Earth Sciences; Minister of State in the Prime Minister’s Office; Minister of State in the Ministry of Personnel, Public Grievances and Pensions; Minister of State in the Department of Atomic Energy; and Minister of State in the Department of Space.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 31,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "portfolio_text": "Minister of State (Independent Charge) of the Ministry of Science and Technology; Minister of State (Independent Charge) of the Ministry of Earth Sciences; Minister of State in the Prime Minister's Office; Minister of State in the Ministry of Personnel, Public Grievances and Pensions; Minister of State in the Department of Atomic Energy; and Minister of State in the Department of Space.",
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 31
     },
     {
       "id": "M_1506052b5bd5933fb061",
@@ -1089,12 +1025,10 @@
         "Parliamentary Affairs"
       ],
       "portfolio_text": "Minister of State (Independent Charge) of the Ministry of Law and Justice; and Minister of State in the Ministry of Parliamentary Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 32,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 32
     },
     {
       "id": "M_75187749d367240432b0",
@@ -1108,12 +1042,10 @@
         "Health and Family Welfare"
       ],
       "portfolio_text": "Minister of State (Independent Charge) of the Ministry of Ayush; and Minister of State in the Ministry of Health and Family Welfare.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 33,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 33
     },
     {
       "id": "M_d836428de733f0577b42",
@@ -1127,12 +1059,10 @@
         "Education"
       ],
       "portfolio_text": "Minister of State (Independent Charge) of the Ministry of Skill Development and Entrepreneurship; and Minister of State in the Ministry of Education.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 34,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 34
     },
     {
       "id": "M_62474d95dd5c1418dbca",
@@ -1146,12 +1076,10 @@
         "Electronics and Information Technology"
       ],
       "portfolio_text": "Minister of State in the Ministry of Commerce and Industry; and Minister of State in the Ministry of Electronics and Information Technology.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 35,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 35
     },
     {
       "id": "M_dcd520cf11bb5fd214c8",
@@ -1165,12 +1093,10 @@
         "New and Renewable Energy"
       ],
       "portfolio_text": "Minister of State in the Ministry of Power; and Minister of State in the Ministry of New and Renewable Energy.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 36,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 36
     },
     {
       "id": "M_d05647e6aec58c404c6d",
@@ -1183,12 +1109,10 @@
         "Finance"
       ],
       "portfolio_text": "Minister of State in the Ministry of Finance.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 37,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 37
     },
     {
       "id": "M_8f4ad1f369a5c69338be",
@@ -1201,12 +1125,10 @@
         "Cooperation"
       ],
       "portfolio_text": "Minister of State in the Ministry of Cooperation.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 38,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 38
     },
     {
       "id": "M_3a1cc6ef127cf9ad481b",
@@ -1219,12 +1141,10 @@
         "Social Justice and Empowerment"
       ],
       "portfolio_text": "Minister of State in the Ministry of Social Justice and Empowerment.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 39,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 39
     },
     {
       "id": "M_d991314bd08d0d28e8cc",
@@ -1237,12 +1157,10 @@
         "Agriculture and Farmers Welfare"
       ],
       "portfolio_text": "Minister of State in the Ministry of Agriculture and Farmers Welfare.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 40,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 40
     },
     {
       "id": "M_f0bb2fbc18c3096e4bb7",
@@ -1255,12 +1173,10 @@
         "Home Affairs"
       ],
       "portfolio_text": "Minister of State in the Ministry of Home Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 41,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 41
     },
     {
       "id": "M_25cd849ce83edc0633fe",
@@ -1274,12 +1190,10 @@
         "Chemicals and Fertilizers"
       ],
       "portfolio_text": "Minister of State in the Ministry of Health and Family Welfare; and Minister of State in the Ministry of Chemicals and Fertilizers.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 42,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 42
     },
     {
       "id": "M_e19041aaadd37d88a974",
@@ -1293,12 +1207,10 @@
         "Railways"
       ],
       "portfolio_text": "Minister of State in the Ministry of Jal Shakti; and Minister of State in the Ministry of Railways.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 43,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 43
     },
     {
       "id": "M_fa30ed4a7a6bd4b444d0",
@@ -1312,12 +1224,10 @@
         "Communications"
       ],
       "portfolio_text": "Minister of State in the Ministry of Rural Development; and Minister of State in the Ministry of Communications.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 44,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 44
     },
     {
       "id": "M_68f59ccc9d5c6b40eed7",
@@ -1331,12 +1241,10 @@
         "Panchayati Raj"
       ],
       "portfolio_text": "Minister of State in the Ministry of Fisheries, Animal Husbandry and Dairying; and Minister of State in the Ministry of Panchayati Raj.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 45,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 45
     },
     {
       "id": "M_65326d82613476f30b90",
@@ -1350,16 +1258,14 @@
         "Labour and Employment"
       ],
       "portfolio_text": "Minister of State in the Ministry of Micro, Small and Medium Enterprises; and Minister of State in the Ministry of Labour and Employment.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 46,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 46
     },
     {
       "id": "M_fa10d2d1b8d7a86b752a",
-      "name": "Shri Kirtivardhan Singh",
+      "name": "Shri Kirti Vardhan Singh",
       "rank": "Minister of State",
       "level": "union",
       "jurisdiction_id": "union",
@@ -1369,31 +1275,10 @@
         "External Affairs"
       ],
       "portfolio_text": "Minister of State in the Ministry of Environment, Forest and Climate Change; and Minister of State in the Ministry of External Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 47,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
-    },
-    {
-      "id": "M_2ea9268204a52caed95a",
-      "name": "Shri B. L. Verma",
-      "rank": "Minister of State",
-      "level": "union",
-      "jurisdiction_id": "union",
-      "jurisdiction": "Union Government",
-      "portfolios": [
-        "Consumer Affairs, Food and Public Distribution",
-        "Social Justice and Empowerment"
-      ],
-      "portfolio_text": "Minister of State in the Ministry of Consumer Affairs, Food and Public Distribution; and Minister of State in the Ministry of Social Justice and Empowerment.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 48,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 47
     },
     {
       "id": "M_b1ce4483f0fac7bce007",
@@ -1406,12 +1291,10 @@
         "Ports, Shipping and Waterways"
       ],
       "portfolio_text": "Minister of State in the Ministry of Ports, Shipping and Waterways.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 49,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 48
     },
     {
       "id": "M_1e5b20230c24dea0f0f1",
@@ -1425,12 +1308,10 @@
         "Tourism"
       ],
       "portfolio_text": "Minister of State in the Ministry of Petroleum and Natural Gas; and Minister of State in the Ministry of Tourism.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 50,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 49
     },
     {
       "id": "M_b58dcc4f5951a878791d",
@@ -1443,12 +1324,10 @@
         "Road Transport and Highways"
       ],
       "portfolio_text": "Minister of State in the Ministry of Road Transport and Highways.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 52,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 50
     },
     {
       "id": "M_d009da4390bb6385fdb7",
@@ -1461,12 +1340,10 @@
         "Home Affairs"
       ],
       "portfolio_text": "Minister of State in the Ministry of Home Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 53,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 51
     },
     {
       "id": "M_331c3f98c68abe0b19de",
@@ -1479,12 +1356,10 @@
         "Rural Development"
       ],
       "portfolio_text": "Minister of State in the Ministry of Rural Development.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 54,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 52
     },
     {
       "id": "M_ac89dad0cc7d92441dec",
@@ -1497,12 +1372,10 @@
         "Agriculture and Farmers Welfare"
       ],
       "portfolio_text": "Minister of State in the Ministry of Agriculture and Farmers Welfare.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 55,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 53
     },
     {
       "id": "M_70932f797be2fa581acb",
@@ -1516,12 +1389,10 @@
         "Mines"
       ],
       "portfolio_text": "Minister of State in the Ministry of Coal; and Minister of State in the Ministry of Mines.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 56,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 54
     },
     {
       "id": "M_bafe3763f769488485ef",
@@ -1534,12 +1405,10 @@
         "Defence"
       ],
       "portfolio_text": "Minister of State in the Ministry of Defence.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 57,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 55
     },
     {
       "id": "M_10fc43f3c3448bfb9c8c",
@@ -1552,12 +1421,10 @@
         "Tribal Affairs"
       ],
       "portfolio_text": "Minister of State in the Ministry of Tribal Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 58,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 56
     },
     {
       "id": "M_baf2e071a5cf56d16d72",
@@ -1570,12 +1437,10 @@
         "Youth Affairs and Sports"
       ],
       "portfolio_text": "Minister of State in the Ministry of Youth Affairs and Sports.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 59,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 57
     },
     {
       "id": "M_f40b2d450416d1ebc2c7",
@@ -1589,12 +1454,10 @@
         "Development of North Eastern Region"
       ],
       "portfolio_text": "Minister of State in the Ministry of Education; and Minister of State in the Ministry of Development of North Eastern Region.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 60,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 58
     },
     {
       "id": "M_7a1b4425436939a4aa3d",
@@ -1607,12 +1470,10 @@
         "Women and Child Development"
       ],
       "portfolio_text": "Minister of State in the Ministry of Women and Child Development.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 61,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 59
     },
     {
       "id": "M_0ceed8e7725be01d2b54",
@@ -1625,12 +1486,10 @@
         "Housing and Urban Affairs"
       ],
       "portfolio_text": "Minister of State in the Ministry of Housing and Urban Affairs.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 62,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 60
     },
     {
       "id": "M_aa3e6491a41928058925",
@@ -1643,12 +1502,10 @@
         "Jal Shakti"
       ],
       "portfolio_text": "Minister of State in the Ministry of Jal Shakti.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 63,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 61
     },
     {
       "id": "M_b2c16734719bfca4fba7",
@@ -1662,12 +1519,10 @@
         "Steel"
       ],
       "portfolio_text": "Minister of State in the Ministry of Heavy Industries; and Minister of State in the Ministry of Steel.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 64,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 62
     },
     {
       "id": "M_27e269f93cf93923c6e7",
@@ -1681,12 +1536,10 @@
         "Road Transport and Highways"
       ],
       "portfolio_text": "Minister of State in the Ministry of Corporate Affairs; and Minister of State in the Ministry of Road Transport and Highways.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 65,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 63
     },
     {
       "id": "M_f98bda66c6b9689a0eb4",
@@ -1699,12 +1552,10 @@
         "Consumer Affairs, Food and Public Distribution"
       ],
       "portfolio_text": "Minister of State in the Ministry of Consumer Affairs, Food and Public Distribution.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 66,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 64
     },
     {
       "id": "M_d8342d767b2e2222ff3f",
@@ -1718,12 +1569,10 @@
         "Civil Aviation"
       ],
       "portfolio_text": "Minister of State in the Ministry of Cooperation; and Minister of State in the Ministry of Civil Aviation.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 67,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 65
     },
     {
       "id": "M_6e77135f352d963e01db",
@@ -1737,12 +1586,10 @@
         "Textiles"
       ],
       "portfolio_text": "Minister of State in the Ministry of External Affairs; and Minister of State in the Ministry of Textiles.",
-      "source_url": "https://cabsec.gov.in/writereaddata/councilofministers/english/1_Upload_4295.pdf",
-      "as_of": "2026-10-15",
-      "fetched_at": "2026-10-25T12:21:45.117294+00:00",
-      "order": 68,
-      "transcription_source": "https://www.pmindia.gov.in/en/news_updates/portfolios-of-the-union-council-of-ministers-2/",
-      "transcription_as_of": "2026-07-25"
+      "source_url": "https://cabsec.gov.in/about-us/council-of-ministers",
+      "as_of": "2026-11-30",
+      "fetched_at": "2026-12-08T10:03:46.510460+00:00",
+      "order": 66
     },
     {
       "id": "M_ca59425acfb025de5d29",

@@ -68,9 +68,10 @@ class FulltextTests(unittest.TestCase):
             self.assertFalse(ls.safe_url(u))
 
     def test_rs_adjacent_speeches_are_excluded(self):
+        from contextlib import closing
         import sqlite3
         path=Path(self.temp.name)/'titles.db'
-        with sqlite3.connect(path) as db:
+        with closing(sqlite3.connect(path)) as db, db:
             db.execute('CREATE TABLE records(subject,date,question_id)')
             db.execute('INSERT INTO records VALUES(?,?,?)',('Next debate','2025-04-04','RS_D_other'))
         text='Previous speaker talks about mangroves. General discussion\nTarget speech on scholarships. Next debate\nUnrelated next speech.'

@@ -8,7 +8,8 @@ import threading
 from contextlib import closing
 from datetime import datetime,timezone
 from urllib.parse import urlparse,parse_qs
-from urllib.request import Request,urlopen
+from urllib.request import Request
+from lok_sabha_rag.core.https_client import urlopen
 from lok_sabha_rag.config import DATA_DIR
 from lok_sabha_rag.core.kaggle_store import STOP,split_text
 from lok_sabha_rag.core import debate_fulltext,ls_debate_documents

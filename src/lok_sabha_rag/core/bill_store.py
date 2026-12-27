@@ -2,6 +2,7 @@
 import json
 import re
 from functools import lru_cache
+from lok_sabha_rag.core.search_terms import search_terms
 from lok_sabha_rag.config import DATA_DIR
 
 
@@ -39,7 +40,10 @@ def matches(row,query='',tab='all',house='both',origin='both',year=None,ministry
 
 
 def list_bills(query='',tab='all',house='both',origin='both',year=None,ministry=None,page=1,page_size=12):
-    data=catalogue(); common=dict(query=query,house=house,origin=origin,year=year,ministry=ministry)
+    data=catalogue()
+    # Avoid substring matches such as 'amongst' when looking for GST bills.
+    lookup = re.sub(r'\bgst\b', 'goods and services tax', search_terms(query), flags=re.I)
+    common=dict(query=lookup,house=house,origin=origin,year=year,ministry=ministry)
     rows=[r for r in data['records'] if matches(r,tab=tab,**common)]
     counts={t:sum(matches(r,tab=t,**common) for r in data['records']) for t in ('all','introduced','pending','passed','acts')}
     start=(page-1)*page_size

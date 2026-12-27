@@ -51,21 +51,22 @@ app.include_router(rs_profiles.router, prefix='/api', tags=['rajya-sabha-profile
 app.include_router(minister_directory.router, prefix='/api', tags=['minister-directory'])
 
 FRONTEND_DIR = Path(__file__).parent.parent.parent.parent / "frontend"
+PAGE_HEADERS = {"Cache-Control": "no-cache"}
 
 
 @app.get("/")
 def serve_index():
-    return FileResponse(FRONTEND_DIR / "index.html")
+    return FileResponse(FRONTEND_DIR / "index.html", headers=PAGE_HEADERS)
 
 
 @app.get('/bills')
 def serve_bills():
-    return FileResponse(FRONTEND_DIR / 'bills.html')
+    return FileResponse(FRONTEND_DIR / 'bills.html', headers=PAGE_HEADERS)
 
 
 @app.get('/ministers')
 def serve_ministers():
-    return FileResponse(FRONTEND_DIR / 'ministers.html')
+    return FileResponse(FRONTEND_DIR / 'ministers.html', headers=PAGE_HEADERS)
 
 
 if FRONTEND_DIR.exists():

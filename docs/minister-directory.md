@@ -42,6 +42,10 @@ and never substituted for an appointment date.
 
 ## Union source qualification
 
+The serving snapshot now uses the [Cabinet Secretariat roster dated 30 November 2026](https://cabsec.gov.in/about-us/council-of-ministers) for all 67 Union entries. To refresh just that roster from its official table, install BeautifulSoup in the project environment and run `python scripts/refresh_union_ministers.py`. Review changes in the snapshot before sharing it. State and UT sources are managed separately.
+
+The following notes describe the earlier October snapshot and its verification.
+
 The Cabinet Secretariat listing was fetched through its own observed public
 `ajax_page_data.php?page_id=18` endpoint (`year_id=2026`). Its latest document:
 
