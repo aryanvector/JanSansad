@@ -1,8 +1,11 @@
 """FastAPI application for Lok Sabha RAG."""
 
+import os
 import sys
 from pathlib import Path
-
+if os.getenv("VERCEL"):
+    os.environ.setdefault("HF_HOME", "/tmp/huggingface")
+    
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from fastapi import FastAPI
